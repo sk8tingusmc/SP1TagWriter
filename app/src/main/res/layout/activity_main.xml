@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        tools:context=".MainActivity"
+        android:isScrollContainer="true">
+
+        <TextView
+            android:id="@+id/connection_status"
+            android:layout_width="250dp"
+            android:layout_height="30dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/waiting_for_connection"
+            android:textColor="@color/text_default"
+            android:textSize="18sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/tableLayout"/>
+
+        <TableLayout
+            android:id="@+id/tableLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@color/app_background"
+            android:gravity="center"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TableRow
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="2dp"
+                android:layout_marginTop="2dp"
+                android:gravity="center">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginRight="2dp">
+
+                    <ImageButton
+                        android:id="@+id/button_write_tag"
+                        android:layout_width="140dp"
+                        android:layout_height="130dp"
+                        android:background="@drawable/action_button"
+                        android:contentDescription="Write Tag"
+                        android:onClick="onClick"
+                        android:paddingBottom="30dp" />
+
+                    <TextView
+                        android:id="@+id/text_write_tag"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="Write Tag"
+                        android:textColor="@color/text_default"
+                        android:textSize="21sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginRight="2dp">
+
+                    <ImageButton
+                        android:id="@+id/button_settings"
+                        android:layout_width="140dp"
+                        android:layout_height="130dp"
+                        android:layout_marginLeft="2dp"
+                        android:layout_marginRight="2dp"
+                        android:background="@drawable/action_button"
+                        android:contentDescription="@string/image_desc_settings"
+                        android:onClick="onClick"
+                        android:paddingBottom="30dp" />
+
+                    <TextView
+                        android:id="@+id/text_settings"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="@string/settings"
+                        android:textColor="@color/text_default"
+                        android:textSize="21sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="2dp"
+                android:layout_marginTop="2dp"
+                android:gravity="center">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginRight="2dp">
+
+                    <ImageButton
+                        android:id="@+id/button_inventory"
+                        android:layout_width="140dp"
+                        android:layout_height="130dp"
+                        android:background="@drawable/action_button"
+                        android:contentDescription="@string/image_desc_inventory"
+                        android:onClick="onClick"
+                        android:paddingBottom="30dp" />
+
+                    <TextView
+                        android:id="@+id/text_inventory"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="@string/inventory"
+                        android:textColor="@color/text_default"
+                        android:textSize="21sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+            </TableRow>
+
+        </TableLayout>
+
+        <TextView
+            android:id="@+id/app_version"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:layout_marginEnd="8dp"
+            android:text="@string/app_version_unset"
+            android:textColor="@color/text_default"
+            android:textSize="18sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tableLayout"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>

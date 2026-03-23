@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:keepScreenOn="true"
+    tools:context=".NavigationTagActivity"
+    android:focusableInTouchMode="true"
+    android:inputType="number">
+
+    <Button
+        android:id="@+id/button_navigate_up"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:background="@android:color/transparent"
+        android:gravity="center|start"
+        android:text="@string/navigate_up"
+        android:textColor="@color/navigator"
+        android:textSize="19sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/dummyfocus"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:focusable="true"
+        android:focusableInTouchMode="true"/>
+
+    <Button
+        android:id="@+id/RegisterTAG"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="45dp"
+        android:layout_width="wrap_content"
+        android:layout_height="52dp"
+        android:textAllCaps="false"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:textColor="@android:color/black"
+        android:text="@string/TAG_registration"
+        android:onClick="onclick_RegisterTAG"/>
+    <Button
+        android:id="@+id/RegisterTAG_Hide"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/RegisterTAG"
+        android:layout_width="wrap_content"
+        android:layout_height="52dp"
+        android:textAllCaps="false"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:textColor="@android:color/darker_gray"
+        android:text="@string/TAG_registration"/>
+
+    <Button
+        android:id="@+id/DisplayAllTAG"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="wrap_content"
+        android:layout_marginTop="45dp"
+        android:layout_height="52dp"
+        android:textAllCaps="false"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:text="@string/TAG_list"
+        android:onClick="onclick_DisplayTAG"/>
+    <Button
+        android:id="@+id/DisplayAllTAG_Hide"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="wrap_content"
+        android:layout_marginTop="45dp"
+        android:layout_height="52dp"
+        android:textAllCaps="false"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:textColor="@android:color/darker_gray"
+        android:text="@string/TAG_list"/>
+
+    <TextView
+        android:id="@+id/OperationMessage_txt"
+        android:layout_width="360dp"
+        android:layout_height="50dp"
+        android:background="#03A9F4"
+        android:gravity="center"
+        android:textSize="18sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.20"/>
+
+    <EditText
+        android:id="@+id/TagQRcodeOrID"
+        app:layout_constraintTop_toBottomOf="@+id/OperationMessage_txt"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintHorizontal_bias="0.50"
+        android:layout_marginTop = "5dp"
+        android:layout_width="200dp"
+        android:layout_height="50dp"
+        android:textSize="20sp"
+        android:inputType="number"
+        android:maxLength="12"
+        android:text=""
+        android:gravity="center_horizontal" />
+
+    <TextView
+        android:id="@+id/display_item_name"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/separateline"
+        android:layout_height="20dp"
+        android:layout_width="match_parent"
+        android:gravity="left|center"
+        android:textSize="14sp"
+        android:typeface="monospace"
+        android:text = "@string/Headline"/>
+
+    <TextView
+        android:id="@+id/separateline"
+        app:layout_constraintBottom_toTopOf="@+id/scrollView"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_height="2dp"
+        android:layout_width="match_parent"
+        android:background="@color/colorblack" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="265dp"
+        android:layout_marginBottom="130dp"
+        android:isScrollContainer="false"
+        android:id="@+id/scrollView">
+        <TextView
+            android:id="@+id/RegisteredTAG"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:typeface="monospace"
+            android:textSize="16sp" />
+    </ScrollView>
+    <TextView
+        android:id="@+id/separateline2"
+        app:layout_constraintBottom_toBottomOf="@+id/scrollView"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_height="2dp"
+        android:layout_width="match_parent"
+        android:background="@color/colorblack" />
+    <LinearLayout
+        android:id="@+id/layout_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/separateline2"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/mode_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/mode_select_dialog_button"
+            android:onClick="onclick_ButtonMode"
+            android:textColor="@color/colorwhite"/>
+        <Button
+            android:id="@+id/mode_trigger"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/mode_select_dialog_torigger"
+            android:onClick="onclick_TriggerMode"
+            android:textColor="@color/colorwhite"/>
+    </LinearLayout>
+    <Button
+        android:id="@+id/LightOn_button"
+        app:layout_constraintTop_toBottomOf="@+id/layout_mode"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_marginTop = "5dp"
+        app:layout_constraintHorizontal_bias="0.10"
+        android:layout_width="140dp"
+        android:layout_height="60dp"
+        android:onClick="LightOnButton_onclick"
+        android:gravity="center"
+        android:text="@string/LightON"
+        android:textAllCaps="false"
+        android:textSize="20sp"/>
+
+    <Button
+        android:id="@+id/LightOnHide_button"
+        app:layout_constraintTop_toBottomOf="@+id/layout_mode"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_marginTop = "5dp"
+        app:layout_constraintHorizontal_bias="0.10"
+        android:layout_width="140dp"
+        android:layout_height="60dp"
+        android:gravity="center"
+        android:text="@string/LightON"
+        android:textAllCaps="false"
+        android:textColor="@android:color/darker_gray"
+        android:textSize="20sp"/>
+
+    <Button
+        android:id="@+id/LightOff_button"
+        app:layout_constraintTop_toBottomOf="@+id/layout_mode"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_marginTop = "5dp"
+        app:layout_constraintHorizontal_bias="0.90"
+        android:layout_width="140dp"
+        android:layout_height="60dp"
+        android:onClick="LightOffButton_onclick"
+        android:gravity="center"
+        android:text="@string/LightOFF"
+        android:textAllCaps="false"
+        android:textSize="20sp"/>
+
+    <Button
+        android:id="@+id/LightOffHide_button"
+        android:layout_width="140dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="5dp"
+        android:gravity="center"
+        android:text="@string/LightOFF"
+        android:textAllCaps="false"
+        android:textColor="@android:color/darker_gray"
+        android:textSize="20sp"
+        app:layout_constraintHorizontal_bias="0.90"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layout_mode" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

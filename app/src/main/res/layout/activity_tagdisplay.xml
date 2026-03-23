@@ -1,0 +1,228 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".TagDisplay">
+
+    <TextView
+        android:id="@+id/dummyfocus"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:focusable="true"
+        android:focusableInTouchMode="true"/>
+
+    <Button
+        android:id="@+id/LightTAG"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:textAllCaps="false"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:text="@string/Light_OnOff"
+        android:onClick="onclick_lightTAG"/>
+    <Button
+        android:id="@+id/HideLightTAG"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:textAllCaps="false"
+        android:textColor = "@color/colorgray"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:text="@string/Light_OnOff"/>
+
+    <TextView
+        android:id="@+id/OperationMessage"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/LightTAG"
+        android:layout_marginTop = "5dp"
+        android:layout_height="50dp"
+        android:layout_width="360dp"
+        android:background="#03A9F4"
+        android:gravity="center"
+        android:textColor="@color/colorblack"
+        android:textSize="18sp"/>
+
+    <EditText
+        android:id="@+id/TagQRcodeOrID"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintHorizontal_bias="0.50"
+        app:layout_constraintTop_toBottomOf="@+id/OperationMessage"
+        android:layout_marginTop = "5dp"
+        android:layout_height="50dp"
+        android:layout_width="200dp"
+        android:gravity="center"
+        android:inputType="number"
+        android:textSize="20sp"/>
+
+    <Button
+        android:id="@+id/SelectALL"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TagQRcodeOrID"
+        android:layout_marginLeft="10dp"
+        android:layout_height="40dp"
+        android:layout_width="80dp"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:textAllCaps="false"
+        android:text="@string/Search"
+        android:onClick="onclick_SelectAll"/>
+    <Button
+        android:id="@+id/HideSelectALL"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TagQRcodeOrID"
+        android:layout_marginLeft="10dp"
+        android:layout_height="40dp"
+        android:layout_width="80dp"
+        android:textColor = "@color/colorgray"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:textAllCaps="false"
+        android:text="@string/Search"/>
+
+    <Button
+        android:id="@+id/SelectConnect"
+        app:layout_constraintLeft_toRightOf="@+id/SelectALL"
+        app:layout_constraintTop_toBottomOf="@+id/TagQRcodeOrID"
+        android:layout_marginLeft="80dp"
+        android:layout_height="40dp"
+        android:layout_width="wrap_content"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:textAllCaps="false"
+        android:text="@string/Search_result"
+        android:onClick="onclick_SelectConnect"/>
+    <Button
+        android:id="@+id/HideSelectConnect"
+        app:layout_constraintLeft_toRightOf="@+id/SelectALL"
+        app:layout_constraintTop_toBottomOf="@+id/TagQRcodeOrID"
+        android:layout_marginLeft="80dp"
+        android:layout_height="40dp"
+        android:layout_width="wrap_content"
+        android:textColor = "@color/colorgray"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:textAllCaps="false"
+        android:text="@string/Search_result"/>
+
+    <TextView
+        android:id="@+id/ConnectDisconnect"
+        app:layout_constraintLeft_toRightOf="@+id/SelectConnect"
+        app:layout_constraintTop_toBottomOf="@+id/TagQRcodeOrID"
+        android:layout_height="40dp"
+        android:layout_width="80dp"
+        android:gravity="left|center"
+        android:inputType="none"
+        android:textSize="14sp"/>
+
+    <Button
+        android:id="@+id/SelectLight"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/SelectALL"
+        android:layout_marginLeft="10dp"
+        android:layout_height="40dp"
+        android:layout_width="80dp"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:textAllCaps="false"
+        android:text="@string/Light"
+        android:onClick="onclick_SelectLight"/>
+
+    <Button
+        android:id="@+id/HideSelectLight"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/SelectALL"
+        android:layout_marginLeft="10dp"
+        android:layout_height="40dp"
+        android:layout_width="80dp"
+        android:gravity="center"
+        android:textAllCaps="false"
+        android:text="@string/Light"
+        android:textColor="@color/colorgray"
+        android:textSize="14sp"/>
+
+    <TextView
+        android:id="@+id/LightONOFF"
+        app:layout_constraintLeft_toRightOf="@+id/SelectLight"
+        app:layout_constraintTop_toBottomOf="@+id/SelectALL"
+        android:layout_height="40dp"
+        android:layout_width="80dp"
+        android:gravity="left|center"
+        android:inputType="none"
+        android:textSize="14sp"/>
+
+    <Button
+        android:id="@+id/SelectBattry"
+        app:layout_constraintLeft_toRightOf="@+id/LightONOFF"
+        app:layout_constraintTop_toBottomOf="@+id/SelectALL"
+        android:layout_marginLeft="00dp"
+        android:layout_height="40dp"
+        android:layout_width="80dp"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:textAllCaps="false"
+        android:text="@string/Battery"
+        android:onClick="onclick_SelectBattry"/>
+    <Button
+        android:id="@+id/HideSelectBattry"
+        app:layout_constraintLeft_toRightOf="@+id/LightONOFF"
+        app:layout_constraintTop_toBottomOf="@+id/SelectALL"
+        android:layout_marginLeft="00dp"
+        android:layout_height="40dp"
+        android:layout_width="80dp"
+        android:textColor = "@color/colorgray"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:textAllCaps="false"
+        android:text="@string/Battery" />
+
+    <TextView
+        android:id="@+id/BattryLevel"
+        app:layout_constraintLeft_toRightOf="@+id/SelectBattry"
+        app:layout_constraintTop_toBottomOf="@+id/SelectALL"
+        android:layout_height="40dp"
+        android:layout_width="70dp"
+        android:gravity="left|center"
+        android:inputType="none"
+        android:textSize="14sp"/>
+
+    <TextView
+        android:id="@+id/display_item_name"
+        app:layout_constraintLeft_toRightOf="@+id/SelectBattry"
+        app:layout_constraintBottom_toTopOf="@+id/separateline"
+        android:layout_height="20dp"
+        android:layout_width="match_parent"
+        android:gravity="left|center"
+        android:textSize="14sp"
+        android:typeface="monospace"
+        android:text = "@string/Headline" />
+    <TextView
+        android:id="@+id/separateline"
+        app:layout_constraintBottom_toTopOf="@+id/scrollView"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_height="2dp"
+        android:layout_width="match_parent"
+        android:background="@color/colorblack" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="260dp"
+        android:isScrollContainer="false"
+        android:id="@+id/scrollView">
+        <TextView
+            android:id="@+id/RegisteredTAG"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:typeface="monospace"
+            android:textSize="16sp" />
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,310 @@
+<resources>
+    <string name="app_name">SP1 Tag Writer</string>
+    <!-- Contents -->
+    <string name="rapid_read">RapidRead</string>
+    <string name="inventory">Inventory</string>
+    <string name="barcode">Barcode</string>
+    <string name="settings">Settings</string>
+    <string name="navigation_tag">Navigation\nTAG</string>
+    <string name="locate_tag">LocateTag</string>
+    <string name="pre_filters">PreFilters</string>
+    <string name="waiting_for_connection">Waiting for connection ....</string>
+    <string name="connection_error">connection error</string>
+    <string name="compare_master">Compare\nMaster</string>
+    <!-- Inventory activity -->
+    <string name="total_tags">Total Tags</string>
+    <!-- Settings activity -->
+    <string name="scanner_version">Scanner version</string>
+    <string name="read_power_level">Read Power Level</string>
+    <string name="session">Session</string>
+    <string name="session_init">Session Init</string>
+    <string name="report_unique_tags">Anti Re-read</string>
+    <string name="channel">Channel</string>
+    <string name="channel1">ch1</string>
+    <string name="channel2">ch2</string>
+    <string name="channel3">ch3</string>
+    <string name="channel4">ch4</string>
+    <string name="channel5">ch5</string>
+    <string name="channel7">ch7</string>
+    <string name="channel10">ch10</string>
+    <string name="channel11">ch11</string>
+    <string name="channel13">ch13</string>
+    <string name="channel17">ch17</string>
+    <string name="channel23">ch23</string>
+    <string name="channel24">ch24</string>
+    <string name="channel25">ch25</string>
+    <string name="q_factor">Q factor</string>
+    <string name="link_profile">Link Profile</string>
+    <string name="polarization">Polarization</string>
+    <string name="power_save">Power save</string>
+    <string name="auto_link_profile">Auto Link Profile</string>
+
+    <string name="reconnect">Reconnect</string>
+    <string name="reconnect_repairing">Manual</string>
+    <string name="reconnect_waithost">Auto reconnection after out of range</string>
+    <string name="reconnect_any">Automatic Anytime</string>
+    <string name="mode">MASTER/SLAVE</string>
+    <string name="mode_master">MASTER</string>
+    <string name="mode_slave">SLAVE</string>
+    <string name="mode_auto">AUTO</string>
+    <string name="trying_time">Master Timeout</string>
+    <string name="trying_time_30sec">30 seconds</string>
+    <string name="trying_time_none">NONE</string>
+    <string name="waiting_time">Slave Timeout</string>
+    <string name="waiting_time_2min">2 minutes</string>
+    <string name="waiting_time_4min">4 minutes</string>
+    <string name="waiting_time_10min">10 minutes</string>
+    <string name="waiting_time_30min">30 minutes</string>
+    <string name="waiting_time_none">NONE</string>
+    <string name="sniff_mode">Sniff mode</string>
+
+    <string name="buzzer">Buzzer</string>
+    <string name="buzzer_volume">Buzzer volume</string>
+    <string name="barcode_uppercase">BARCODE</string>
+    <string name="trigger_mode">Trigger mode</string>
+    <string name="enable_all_1d_codes">Enable all 1D codes</string>
+    <string name="enable_all_2d_codes">Enable all 2D codes</string>
+    <string name="session_s0">S0</string>
+    <string name="session_s1">S1</string>
+    <string name="session_s2">S2</string>
+    <string name="session_s3">S3</string>
+    <string name="link_profile_1">1</string>
+    <string name="link_profile_2">2</string>
+    <string name="link_profile_4">4</string>
+    <string name="link_profile_5">5</string>
+    <string name="polarization_vertical">V</string>
+    <string name="polarization_horizontal">H</string>
+    <string name="polarization_both">Both</string>
+    <string name="buzzer_volume_low">Low</string>
+    <string name="buzzer_volume_middle">Middle</string>
+    <string name="buzzer_volume_loud">Loud</string>
+    <string name="trigger_mode_auto_off">Auto off</string>
+    <string name="trigger_mode_momentary">Momentary</string>
+    <string name="trigger_mode_alternate">Alternate</string>
+    <string name="trigger_mode_continuous">Continuous</string>
+    <string name="trigger_mode_trigger_release">Trigger release</string>
+    <string name="rfid_uppercase">RFID</string>
+    <string name="bluetooth_uppercase">BLUETOOTH</string>
+    <string name="rfid_trigger_mode_continuous1">Continuous1</string>
+    <string name="rfid_trigger_mode_continuous2">Continuous2</string>
+    <!-- RapidRead activity -->
+    <string name="read_tag_head">Read Tag&#058;</string>
+    <string name="pcs">pcs</string>
+    <string name="time_00_00_00">00&#058;00&#058;00</string>
+    <string name="tags_per_second_unit">pcs&#047;s</string>
+    <!-- LocateTag activity -->
+    <string name="read">Read</string>
+    <string name="uii">UII</string>
+    <string name="forward_match">Forward Match</string>
+    <string name="backward_match">Bkward Match</string>
+    <string name="search">Search</string>
+    <string name="session_on_search">@string/session_s0</string>
+    <!-- PreFilters activity -->
+    <string name="bank">Bank</string>
+    <string name="offset_bit">Offset(bit)</string>
+    <string name="pattern">Pattern</string>
+    <string name="bank_uii">UII</string>
+    <string name="bank_tid">TID</string>
+    <string name="bank_user">USER</string>
+    <string name="set">Set</string>
+    <string name="load">Load</string>
+    <!-- Utility -->
+    <string name="navigate_up">&lt; TOP</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="clear">Clear</string>
+    <string name="number_0">0</string>
+    <string name="number_0_0">0.0</string>
+    <string name="number_0_00">0.00</string>
+    <string name="read_power_level_unit">dBm</string>
+    <string name="sample_text">ABCDEFGHIJKLMNOPQRSTUVWX</string>
+    <string name="app_version_format">Ver%1$s</string>
+    <string name="app_version_unset">Ver0&#46;00</string>
+    <string name="file_output">File output</string>
+    <string name="select_master">Select Master</string>
+    <string name="result_output">Result output</string>
+    <!-- Compare Master activity -->
+    <string name="implement_title">Actual</string>
+    <string name="slash">/</string>
+    <string name="stock_title">Stock</string>
+    <string name="square_open">[</string>
+    <string name="square_close">]</string>
+    <string name="out_of_book">Unlisted</string>
+    <string name="outer_list">Unlisted EPC</string>
+    <!-- Array -->
+    <string-array name="strings_session">
+        <item>@string/session_s0</item>
+        <item>@string/session_s1</item>
+        <item>@string/session_s2</item>
+        <item>@string/session_s3</item>
+    </string-array>
+    <string-array name="strings_link_profile">
+        <item>@string/link_profile_1</item>
+        <item>@string/link_profile_2</item>
+        <item>@string/link_profile_4</item>
+        <item>@string/link_profile_5</item>
+    </string-array>
+    <string-array name="strings_polarization">
+        <item>@string/polarization_vertical</item>
+        <item>@string/polarization_horizontal</item>
+        <item>@string/polarization_both</item>
+    </string-array>
+    <string-array name="strings_buzzer_volume">
+        <item>@string/buzzer_volume_low</item>
+        <item>@string/buzzer_volume_middle</item>
+        <item>@string/buzzer_volume_loud</item>
+    </string-array>
+    <string-array name="strings_reconnect">
+        <item>@string/reconnect_repairing</item>
+        <item>@string/reconnect_waithost</item>
+        <item>@string/reconnect_any</item>
+    </string-array>
+    <string-array name="strings_mode">
+        <item>@string/mode_master</item>
+        <item>@string/mode_slave</item>
+        <item>@string/mode_auto</item>
+    </string-array>
+    <string-array name="strings_trying_time">
+        <item>@string/trying_time_30sec</item>
+        <item>@string/trying_time_none</item>
+    </string-array>
+    <string-array name="strings_waiting_time">
+        <item>@string/waiting_time_2min</item>
+        <item>@string/waiting_time_4min</item>
+        <item>@string/waiting_time_10min</item>
+        <item>@string/waiting_time_30min</item>
+        <item>@string/waiting_time_none</item>
+    </string-array>
+    <string-array name="strings_rfid_trigger_mode">
+        <item>@string/trigger_mode_auto_off</item>
+        <item>@string/trigger_mode_momentary</item>
+        <item>@string/trigger_mode_alternate</item>
+        <item>@string/rfid_trigger_mode_continuous1</item>
+        <item>@string/rfid_trigger_mode_continuous2</item>
+    </string-array>
+    <string-array name="strings_trigger_mode">
+        <item>@string/trigger_mode_auto_off</item>
+        <item>@string/trigger_mode_momentary</item>
+        <item>@string/trigger_mode_alternate</item>
+        <item>@string/trigger_mode_continuous</item>
+        <item>@string/trigger_mode_trigger_release</item>
+    </string-array>
+    <string-array name="strings_bank">
+        <item>@string/bank_uii</item>
+        <item>@string/bank_tid</item>
+        <item>@string/bank_user</item>
+    </string-array>
+    <!-- Description -->
+    <string name="image_desc_inventory">Inventory</string>
+    <string name="image_desc_rapid_read">Rapid read</string>
+    <string name="image_desc_barcode">Barcode</string>
+    <string name="image_desc_settings">Settings</string>
+    <string name="image_desc_navigation_tag">Navigation tag</string>
+    <string name="image_desc_locate_tag">Locate tag</string>
+    <string name="image_desc_pre_filters">Pre filters</string>
+    <string name="image_desc_battery">Battery</string>
+    <string name="image_desc_tag_radar">Tag radar</string>
+    <string name="image_desc_tag_circle">Tag circle</string>
+    <!-- Fragment -->
+    <string name="fragment_anonymous">fragment_anonymous</string>
+    <!-- System message -->
+    <string name="E_MSG_NO_CONNECTION">It is not connected to SP1</string>
+    <string name="E_MSG_COMMUNICATION">Failed to communicate data with SP1</string>
+    <string name="E_MSG_SAVE_SETTINGS">Setting failed</string>
+    <string name="I_MSG_PROGRESS_SETTING">Please wait while settings are being applied</string>
+    <string name="I_MSG_SAVE_SETTINGS">Your settings have been saved</string>
+    <string name="E_MSG_SET_FILTER">Filter setting failed</string>
+    <string name="I_MSG_SET_FILTER">Filter settings saved</string>
+    <string name="I_MSG_CLEAR_FILTER">Filter setting cleared</string>
+    <string name="E_MSG_FILTER_OUT_OF_RANGE_OFFSET">Offset can be entered from 0 to 524287</string>
+    <string name="E_MSG_FILTER_OUT_OF_RANGE_PATTERN">Pattern can input up to 256 bits</string>
+    <string name="E_MSG_FILTER_INVALID_PATTERN">Please enter Pattern in hexadecimal</string>
+    <string name="E_MSG_VERSION_SP1">SP1 OS Ver%1$s\nPlease update to SP1 OS version 1.02 or later. This application may not work properly.</string>
+    <string name="E_MSG_NOT_DATA_TO_OUTPUT">List UII is empty.</string>
+    <string name="E_MSG_FILE_OUTPUT_COMPLETE">File output to the SP1 Sample folder is completed.</string>
+    <string name="E_MSG_FILE_OUTPUT_INCOMPLETE">File output to the SP1 Sample folder is incomplete.</string>
+    <string name="MSG_ENABLE_PERMISSION">You need to enable permissions to use this feature.</string>
+    <string name="MSG_PLS_SELECT_MASTER">Please select master file.</string>
+    <string name="MSG_CHANGE_SELECT_MASTER">Do you change file master?</string>
+    <string name="MSG_SAVE_FILE_OUTPUT">File output name is %1$s\nThe file will be saved in the SP1Sample folder.</string>
+    <string name="MSG_INPUT_FILE_NAME">Please input file name to output.</string>
+    <!-- Compare Master -->
+    <string name="compare_master_title">Compare Master</string>
+
+    <string name="E_MSG_NOT_HEXADECIMAL">Value must be hexadecimal</string>
+    <string name="E_MSG_OVER_FLOW_BIT">Value can specify up to %d bit</string>
+    <string name="I_READ_UNSPECIFIED_UII">Read unspecified UII</string>
+    <string name="scan_sp1_qr_code">Scan a SP1 QR-Code</string>
+    <string name="msg_on_pairing_error">Could not find out that Bluetooth device ({device}) is working. Also check that it is in slave mode</string>
+    <string name="device_not_support_bt">This device does not support Bluetooth</string>
+
+    <string name="Please_scan_QR_code_on_TAG_or_input_ID_manually">"Please scan QR code on TAG or \ninput ID manually."</string>
+    <string name="TAG_registration">"TAG registration"</string>
+    <string name="TAG_list">"TAG list display"</string>
+    <string name="Light_OnOff">"TAG ON/OFF"</string>
+    <string name="Read_file">"Read file"</string>
+    <string name="Register">"Register"</string>
+    <string name="Cancel">"Unregister"</string>
+    <string name="Delete_All">"Delete All"</string>
+    <string name="Search">"Search"</string>
+    <string name="Search_result">"Search result"</string>
+    <string name="Execute">"Run"</string>
+    <string name="Abort">"Abort"</string>
+    <string name="Battery">"Battery "</string>
+    <string name="Headline">"   TAG number   Group ID   LED   Battery "</string>
+    <string name="Headline2">"      TAG number 　     Group ID"</string>
+    <string name="LightON">"Light ON"</string>
+    <string name="LightOFF">"Light Off"</string>
+    <string name="TriggerMode">"Lights up in trigger mode"</string>
+    <string name="Light">"LED"</string>
+    <string name="Searching_for_TAG">"Searching for TAG."</string>
+    <string name="The_number_of_digit_is_over">"The number of digit is over."</string>
+    <string name="This_ID_is_not_registered">"This ID is not registered."</string>
+    <string name="TAG_is_found_You_can_register_next_TAG_or_turn_ON">"TAG is found. You can register next TAG or \nturn ON/OFF LED."</string>
+    <string name="QR_code_is_invalid_Please_scan_it_again">"QR code is invalid.\nPlease scan it again."</string>
+    <string name="This_Tag_is_not_registered">"This Tag is not registered."</string>
+    <string name="TAG_is_not_found_Please_scan_QR_code_on_TAG_or_input_ID">"TAG is not found. Please scan QR code on TAG \nor input ID manually."</string>
+    <string name="Collecting_TAGs_information">"Collecting TAG's information."</string>
+    <string name="LightON_condition">"【ON】"</string>
+    <string name="LightOFF_condition">"【OFF】"</string>
+    <string name="ALL_condition">"【ALL】"</string>
+    <string name="ComNG_condition">"【#】(NG)"</string>
+    <string name="ComOK_condition">"【-】(OK)"</string>
+    <string name="Please_scan_QR_code_on_TAG">"Please scan QR code on TAG."</string>
+    <string name="The_TAG_number_is_incorrect">"The TAG number is incorrect.\nPlease scan QR code or input ID."</string>
+    <string name="TAG_ERROR1">"TAG ERROE(1)\nPlease scan QR code or input ID."</string>
+    <string name="TAG_ERROR2">"TAG ERROE(2)\nPlease scan QR code or input ID."</string>
+    <string name="ID_ERROE11">"ID ERROE(11)\nPlease scan QR code or input ID."</string>
+    <string name="ID_ERROE12">"ID ERROE(12)\nPlease scan QR code or input ID."</string>
+    <string name="ID_ERROE13">"ID ERROE(13)\nPlease scan QR code or input ID."</string>
+    <string name="Definition_file_is_not_found">"Definition file is not found.\nPlease scan QR code or input ID."</string>
+    <string name="Error_of_loading_definition_file">"Error of loading definition file.\nPlease scan QR code or input ID."</string>
+    <string name="There_is_no_record_in_definition_file">"There is no record in definition file.\nPlease scan QR code or input ID."</string>
+    <string name="QR_code_is_not_input">"QR code is not input.\nPlease scan QR code or input ID."</string>
+    <string name="QR_code_is_invalid">"QR code is invalid.\nPlease scan QR code or input ID."</string>
+    <string name="This_QR_code_has_already_been_registered">"This QR code has already been registered.\nPlease scan QR code or input ID."</string>
+    <string name="Do_you_register_this_TAG">"Do you register this QR code newly?"</string>
+    <string name="ID_is_invalid">"ID is invalid.\nPlease scan QR code or input ID."</string>
+    <string name="Do_you_register_this_QR_code_and_ID_newly">"This QR code is not registered.\nDo you register this QR code and ID newly?""</string>
+    <string name="Do_you_register_specific_ID_to_this_QR_code">"Do you register specific ID to this QR code"</string>
+    <string name="This_QR_code_and_ID_have_already_been_registered_Do_you_register_them_again">"This QR code and ID have already been registered.\nDo you register them again?"</string>
+    <string name="This_QR_code_is_registered_with_another_ID_Do_you_renew_its_registration">"This QR code is registered with another ID.\nDo you renew its registration?"</string>
+    <string name="QR_code_is_not_registered">"TAGが登録されていません。\nPlease scan QR code or input ID."</string>
+    <string name="ID_is_not_input">"ID is not input.\nPlease scan QR code or input ID."</string>
+    <string name="QR_code_and_ID_are_not_registered">"QR code and ID are not registered.\nPlease scan QR code or input ID."</string>
+    <string name="Do_you_cancel_specified_ID">"Do you unregister the specified ID?"</string>
+    <string name="Do_you_cancel_specified_TAG">"Do you unregister the specified TAG?"</string>
+    <string name="Do_you_cancel_registration_for_specified_TAG_and_ID">"Do you unregister \nspecified TAG and ID?"</string>
+    <string name="Do_you_want_to_delete_all_of_the_TAG_information">"Do you want to delete all of the TAG information?"</string>
+
+    <string name="mode_select_dialog_message">"Mode selection"</string>
+    <string name="mode_select_dialog_button">"BUTTON"</string>
+    <string name="mode_select_dialog_torigger">"TORIGGER"</string>
+    <string name="mode_select">"MODE"</string>
+
+
+    <string name="search_dialog_message">"Searching for tags..."</string>
+    <string name="not_found_dialog_message">"Tag not found\nPlease re-enter the number"</string>
+</resources>

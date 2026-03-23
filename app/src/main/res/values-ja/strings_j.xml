@@ -1,0 +1,288 @@
+<resources>
+    <string name="app_name">SP1 Tag Writer</string>
+    <!-- Contents -->
+    <string name="rapid_read">RapidRead</string>
+    <string name="inventory">Inventory</string>
+    <string name="barcode">Barcode</string>
+    <string name="settings">Settings</string>
+    <string name="navigation_tag">Navigation\nTAG</string>
+    <string name="locate_tag">LocateTag</string>
+    <string name="pre_filters">PreFilters</string>
+    <string name="waiting_for_connection">接続待ち・・・</string>
+    <string name="connection_error">接続エラー</string>
+    <string name="compare_master">Compare\nMaster</string>
+    <!-- Inventory activity -->
+    <string name="total_tags">読取枚数</string>
+    <!-- Settings activity -->
+    <string name="scanner_version">Scanner version</string>
+    <string name="read_power_level">Read系出力</string>
+    <string name="session">Session</string>
+    <string name="session_init">Session Init</string>
+    <string name="report_unique_tags">二度読み防止</string>
+    <string name="channel">Channel</string>
+    <string name="channel1">ch1</string>
+    <string name="channel2">ch2</string>
+    <string name="channel3">ch3</string>
+    <string name="channel4">ch4</string>
+    <string name="channel5">ch5</string>
+    <string name="channel7">ch7</string>
+    <string name="channel10">ch10</string>
+    <string name="channel11">ch11</string>
+    <string name="channel13">ch13</string>
+    <string name="channel17">ch17</string>
+    <string name="channel23">ch23</string>
+    <string name="channel24">ch24</string>
+    <string name="channel25">ch25</string>
+    <string name="q_factor">Q値</string>
+    <string name="link_profile">Link Profile</string>
+    <string name="polarization">偏波設定</string>
+    <string name="power_save">RFID省電力設定</string>
+    <string name="auto_link_profile">Auto Link Profile</string>
+
+    <string name="reconnect">切断後動作</string>
+    <string name="reconnect_repairing">PAIRキーで接続待ち</string>
+    <string name="reconnect_waithost">圏外時のみ接続待ち</string>
+    <string name="reconnect_any">常に接続待ち</string>
+    <string name="mode">接続方式</string>
+    <string name="mode_master">MASTER</string>
+    <string name="mode_slave">SLAVE</string>
+    <string name="mode_auto">AUTO</string>
+    <string name="trying_time">マスタタイムアウト</string>
+    <string name="trying_time_30sec">30秒</string>
+    <string name="trying_time_none">タイムアウトしない</string>
+    <string name="waiting_time">スレーブタイムアウト</string>
+    <string name="waiting_time_2min">2分</string>
+    <string name="waiting_time_4min">4分</string>
+    <string name="waiting_time_10min">10分</string>
+    <string name="waiting_time_30min">30分</string>
+    <string name="waiting_time_none">タイムアウトしない</string>
+    <string name="sniff_mode">Sniffモード</string>
+
+    <string name="buzzer">ブザー鳴動 ON/OFF</string>
+    <string name="buzzer_volume">ブザー音量</string>
+    <string name="barcode_uppercase">BARCODE</string>
+    <string name="trigger_mode">トリガーモード</string>
+    <string name="enable_all_1d_codes">1次元コード読取許可</string>
+    <string name="enable_all_2d_codes">2次元コード読取許可</string>
+    <string name="session_s0">S0</string>
+    <string name="session_s1">S1</string>
+    <string name="session_s2">S2</string>
+    <string name="session_s3">S3</string>
+    <string name="link_profile_1">1</string>
+    <string name="link_profile_2">2</string>
+    <string name="link_profile_4">4</string>
+    <string name="link_profile_5">5</string>
+    <string name="polarization_vertical">垂直</string>
+    <string name="polarization_horizontal">水平</string>
+    <string name="polarization_both">両方</string>
+    <string name="buzzer_volume_low">小</string>
+    <string name="buzzer_volume_middle">中</string>
+    <string name="buzzer_volume_loud">大</string>
+    <string name="trigger_mode_auto_off">オートオフ</string>
+    <string name="trigger_mode_momentary">モメンタリ</string>
+    <string name="trigger_mode_alternate">オルタネート</string>
+    <string name="trigger_mode_continuous">連続読取モード</string>
+    <string name="trigger_mode_trigger_release">トリガーリリースモード</string>
+    <string name="rfid_uppercase">RFID</string>
+    <string name="bluetooth_uppercase">BLUETOOTH設定</string>
+    <string name="rfid_trigger_mode_continuous1">連続読取モード1</string>
+    <string name="rfid_trigger_mode_continuous2">連続読取モード2</string>
+    <!-- RapidRead activity -->
+    <string name="read_tag_head">読取タグ&#058;</string>
+    <string name="pcs">枚</string>
+    <string name="time_00_00_00">00&#058;00&#058;00</string>
+    <string name="tags_per_second_unit">枚&#047;秒</string>
+    <!-- LocateTag activity -->
+    <string name="read">Read</string>
+    <string name="uii">UII</string>
+    <string name="forward_match">Forward Match</string>
+    <string name="backward_match">Bkward Match</string>
+    <string name="search">Search</string>
+    <string name="session_on_search">@string/session_s0</string>
+    <!-- PreFilters activity -->
+    <string name="bank">Bank</string>
+    <string name="offset_bit">Offset(bit)</string>
+    <string name="pattern">Pattern</string>
+    <string name="bank_uii">UII</string>
+    <string name="bank_tid">TID</string>
+    <string name="bank_user">USER</string>
+    <string name="set">Set</string>
+    <string name="load">Load</string>
+    <!-- Utility -->
+    <string name="navigate_up">&lt; TOP</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="clear">Clear</string>
+    <string name="number_0">0</string>
+    <string name="number_0_0">0.0</string>
+    <string name="number_0_00">0.00</string>
+    <string name="read_power_level_unit">dBm</string>
+    <string name="sample_text">ABCDEFGHIJKLMNOPQRSTUVWX</string>
+    <string name="app_version_format">Ver%1$s</string>
+    <string name="app_version_unset">Ver0&#46;00</string>
+    <string name="file_output">File output</string>
+    <string name="select_master">Select Master</string>
+    <string name="result_output">Result output</string>
+    <!-- Compare Master activity -->
+    <string name="implement_title">実績</string>
+    <string name="slash">/</string>
+    <string name="stock_title">在庫</string>
+    <string name="square_open">[</string>
+    <string name="square_close">]</string>
+    <string name="out_of_book">簿外</string>
+    <string name="outer_list">簿外リスト</string>
+    <!-- Array -->
+    <string-array name="strings_session">
+        <item>@string/session_s0</item>
+        <item>@string/session_s1</item>
+        <item>@string/session_s2</item>
+        <item>@string/session_s3</item>
+    </string-array>
+    <string-array name="strings_link_profile">
+        <item>@string/link_profile_1</item>
+        <item>@string/link_profile_2</item>
+        <item>@string/link_profile_4</item>
+        <item>@string/link_profile_5</item>
+    </string-array>
+    <string-array name="strings_polarization">
+        <item>@string/polarization_vertical</item>
+        <item>@string/polarization_horizontal</item>
+        <item>@string/polarization_both</item>
+    </string-array>
+    <string-array name="strings_buzzer_volume">
+        <item>@string/buzzer_volume_low</item>
+        <item>@string/buzzer_volume_middle</item>
+        <item>@string/buzzer_volume_loud</item>
+    </string-array>
+    <string-array name="strings_rfid_trigger_mode">
+        <item>@string/trigger_mode_auto_off</item>
+        <item>@string/trigger_mode_momentary</item>
+        <item>@string/trigger_mode_alternate</item>
+        <item>@string/rfid_trigger_mode_continuous1</item>
+        <item>@string/rfid_trigger_mode_continuous2</item>
+    </string-array>
+    <string-array name="strings_trigger_mode">
+        <item>@string/trigger_mode_auto_off</item>
+        <item>@string/trigger_mode_momentary</item>
+        <item>@string/trigger_mode_alternate</item>
+        <item>@string/trigger_mode_continuous</item>
+        <item>@string/trigger_mode_trigger_release</item>
+    </string-array>
+    <string-array name="strings_bank">
+        <item>@string/bank_uii</item>
+        <item>@string/bank_tid</item>
+        <item>@string/bank_user</item>
+    </string-array>
+    <!-- Description -->
+    <string name="image_desc_inventory">Inventory</string>
+    <string name="image_desc_rapid_read">Rapid read</string>
+    <string name="image_desc_barcode">Barcode</string>
+    <string name="image_desc_settings">Settings</string>
+    <string name="image_desc_navigation_tag">Navigation tag</string>
+    <string name="image_desc_locate_tag">Locate tag</string>
+    <string name="image_desc_pre_filters">Pre filters</string>
+    <string name="image_desc_battery">Battery</string>
+    <string name="image_desc_tag_radar">Tag radar</string>
+    <string name="image_desc_tag_circle">Tag circle</string>
+    <!-- Fragment -->
+    <string name="fragment_anonymous">fragment_anonymous</string>
+    <!-- System message -->
+    <string name="E_MSG_NO_CONNECTION">SP1が接続されていません</string>
+    <string name="E_MSG_COMMUNICATION">SP1との通信に失敗しました</string>
+    <string name="E_MSG_SAVE_SETTINGS">設定に失敗しました</string>
+    <string name="I_MSG_PROGRESS_SETTING">設定を反映中の為、しばらくお待ちください</string>
+    <string name="I_MSG_SAVE_SETTINGS">設定値が保存されました</string>
+    <string name="E_MSG_SET_FILTER">フィルター設定に失敗しました</string>
+    <string name="I_MSG_SET_FILTER">フィルター設定しました</string>
+    <string name="I_MSG_CLEAR_FILTER">フィルター設定をクリアしました</string>
+    <string name="E_MSG_FILTER_OUT_OF_RANGE_OFFSET">オフセット値は0から524287まで設定できます</string>
+    <string name="E_MSG_FILTER_OUT_OF_RANGE_PATTERN">パターンは256bitまで入力可能です</string>
+    <string name="E_MSG_FILTER_INVALID_PATTERN">パターンは16進数で入力してください</string>
+    <string name="E_MSG_VERSION_SP1">SP1 OS Ver%1$s\nVer1.02以降のOSに更新してください。このアプリが正常に動作しない可能性があります。</string>
+    <string name="E_MSG_NOT_DATA_TO_OUTPUT">リストUIIは空です。</string>
+    <string name="E_MSG_FILE_OUTPUT_COMPLETE">SP1Sampleフォルダへファイル出力が完了しました。</string>
+    <string name="E_MSG_FILE_OUTPUT_INCOMPLETE">SP1Sampleフォルダへファイル出力が不完全です。</string>
+    <string name="MSG_ENABLE_PERMISSION">この機能を使用するには、アクセスバーミッションを有効にする必要があります。</string>
+    <string name="MSG_PLS_SELECT_MASTER">ファイルマスタを選択してください。</string>
+    <string name="MSG_CHANGE_SELECT_MASTER">ファイルマスタを変更しますか？</string>
+    <string name="MSG_SAVE_FILE_OUTPUT">ファイル出力名は%1$sです。\nファイルはSP1Sampleフォルダに保存されます。</string>
+    <string name="MSG_INPUT_FILE_NAME">ファイル名を入力してください。</string>
+    <!-- Compare Master -->
+    <string name="compare_master_title">Compare Master</string>
+
+    <string name="E_MSG_NOT_HEXADECIMAL">指定できる値は16進数でなければいけません。</string>
+    <string name="E_MSG_OVER_FLOW_BIT">指定できる値は %d bitまでです。</string>
+    <string name="I_READ_UNSPECIFIED_UII">指定UII以外をRead。</string>
+    <string name="scan_sp1_qr_code">SP1のQRコードをスキャンする</string>
+    <string name="msg_on_pairing_error">{device}を見つけることができませんでしたBluetoothが動作しているか確認してください。 またスレーブモードになっているか確認してください</string>
+    <string name="device_not_support_bt">このデバイスはBluetoothをサポートしていません</string>
+
+    <string name="Please_scan_QR_code_on_TAG_or_input_ID_manually">"TAGナンバー（QRコード）、または、\nグループIDを入力してください。"</string>
+    <string name="TAG_registration">"TAG登録"</string>
+    <string name="TAG_list">"TAG一覧"</string>
+    <string name="Light_OnOff">"TAG点灯・消灯"</string>
+    <string name="Read_file">"ファイル読込"</string>
+    <string name="Register">"登録"</string>
+    <string name="Cancel">"登録解除"</string>
+    <string name="Delete_All">"全消去"</string>
+    <string name="Search">"再探索"</string>
+    <string name="Search_result">"探索結果"</string>
+    <string name="Execute">"実行"</string>
+    <string name="Abort">"中止"</string>
+    <string name="Battery">"バッテリ"</string>
+    <string name="Headline">"   TAGナンバー   グループID  ライト　　バッテリ"</string>
+    <string name="Headline2">"      TAGナンバー 　     グループID"</string>
+    <string name="LightON">"ライト点灯"</string>
+    <string name="LightOFF">"ライト消灯"</string>
+    <string name="TriggerMode">"トリガモードで点灯"</string>
+    <string name="Light">"ライト"</string>
+    <string name="Searching_for_TAG">"TAGを検索中です。"</string>
+    <string name="The_number_of_digit_is_over">"桁数オーバーです。"</string>
+    <string name="This_ID_is_not_registered">"登録されていないIDです。"</string>
+    <string name="TAG_is_found_You_can_register_next_TAG_or_turn_ON">"TAGが見つかりました。次の入力、\nまたは、ON/OFFができます。"</string>
+    <string name="QR_code_is_invalid_Please_scan_it_again">"QRコードが正しくありません。\n再度読ませてください。"</string>
+    <string name="This_Tag_is_not_registered">"登録されていないTagです。"</string>
+    <string name="TAG_is_not_found_Please_scan_QR_code_on_TAG_or_input_ID">"TAGがみつかりません。TAGナンバー\nまたは、グループIDを入力してください。"</string>
+    <string name="Collecting_TAGs_information">"TAG情報を更新しています。"</string>
+    <string name="LightON_condition">"【ON】"</string>
+    <string name="LightOFF_condition">"【OFF】"</string>
+    <string name="ALL_condition">"【ALL】"</string>
+    <string name="ComNG_condition">"【#】(NG)"</string>
+    <string name="ComOK_condition">"【-】(OK)"</string>
+    <string name="Please_scan_QR_code_on_TAG">"TAGナンバー（QRコード）を読んでください"</string>
+    <string name="The_TAG_number_is_incorrect">"TAGナンバー（QRコード）が正しくありません。\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="TAG_ERROR1">"TAG ERROE(1)\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="TAG_ERROR2">"TAG ERROE(2)\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="ID_ERROE11">"ID ERROE(11)\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="ID_ERROE12">"ID ERROE(12)\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="ID_ERROE13">"ID ERROE(13)\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="Definition_file_is_not_found">"定義ファイルがありません。\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="Error_of_loading_definition_file">"定義ファイル読み出せません。\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="There_is_no_record_in_definition_file">"定義ファイルにTAG情報がありません。\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="QR_code_is_not_input">"TAGナンバーが入力されていません。\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="QR_code_is_invalid">"正しいTAGナンバーが入力されていません。\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="This_QR_code_has_already_been_registered">"このTAGは、既に登録されています。\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="Do_you_register_this_TAG">"このTAGを登録しますか？"</string>
+    <string name="ID_is_invalid">"正しいID Noが入力されていません。\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="Do_you_register_this_QR_code_and_ID_newly">"TAGナンバーが登録されていません。\nTAGナンバーとグループIDを登録しますか？""</string>
+    <string name="Do_you_register_specific_ID_to_this_QR_code">"このTAGに指定のIDを登録しますか？"</string>
+    <string name="This_QR_code_and_ID_have_already_been_registered_Do_you_register_them_again">"このTAGとIDは登録済です。\n再登録しますか？"</string>
+    <string name="This_QR_code_is_registered_with_another_ID_Do_you_renew_its_registration">"このTAGは、別のIDと登録済です。\n登録を更新しますか？"</string>
+    <string name="QR_code_is_not_registered">"TAGが登録されていません。\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="ID_is_not_input">"IDnoが入力されていません。\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="QR_code_and_ID_are_not_registered">"TAGとIDが登録されていません。\nTAGナンバー、グループIDを入力してください。"</string>
+    <string name="Do_you_cancel_specified_ID">"指定のIDを登録解除して良いですか？"</string>
+    <string name="Do_you_cancel_specified_TAG">"指定のTAGを登録解除して良いですか？"</string>
+    <string name="Do_you_cancel_registration_for_specified_TAG_and_ID">"指定のTAGのIDを登録解除して良いですか？"</string>
+    <string name="Do_you_want_to_delete_all_of_the_TAG_information">"TAG情報を全て削除して良いですか？"</string>
+
+    <string name="mode_select_dialog_message">"モード選択"</string>
+    <string name="mode_select_dialog_button">"ボタン"</string>
+    <string name="mode_select_dialog_torigger">"トリガー"</string>
+    <string name="mode_select">"モード"</string>
+
+    <string name="search_dialog_message">"タグを検索中..."</string>
+    <string name="not_found_dialog_message">"タグが見つかりませんでした\n番号を再入力してください"</string>
+</resources>
