@@ -42,8 +42,16 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.io.OutputStream;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Activity of Inventory screen
@@ -73,7 +81,9 @@ public class InventoryActivity extends BaseActivity implements RFIDDataDelegate{
     private FileUtils fileUtils = new FileUtils();
     private Button btnClear;
     private Button btnFileOutput;
+    private Button btnSendToDb;
     private Context mContext;
+    private ExecutorService executorService = Executors.newSingleThreadExecutor();
 	
 	/**
      * Loading action
@@ -212,8 +222,14 @@ public class InventoryActivity extends BaseActivity implements RFIDDataDelegate{
             if (adapter.getStoredTagCount() > 0) {
                 outputData();
             } else {
-                // When list UII is empty, display the error message.
                 super.showMessage(getString(R.string.E_MSG_NOT_DATA_TO_OUTPUT));
+            }
+        }
+        else if(view.getId() == R.id.button_send_to_db) {
+            if (listUII.size() > 0) {
+                sendToDatabase();
+            } else {
+                super.showMessage("No tags to send.");
             }
         }
     }
@@ -266,6 +282,7 @@ public class InventoryActivity extends BaseActivity implements RFIDDataDelegate{
     
         btnClear = (Button) findViewById(R.id.button_clear_toggle);
         btnFileOutput = (Button) findViewById(R.id.button_file_output_toggle);
+        btnSendToDb = (Button) findViewById(R.id.button_send_to_db);
     }
 
     /**
@@ -389,9 +406,11 @@ public class InventoryActivity extends BaseActivity implements RFIDDataDelegate{
         switch (nextReadAction) {
             case START:
                 btnClear.setEnabled(false);
-                btnClear.setTextColor(getColor(R.color.text_default_disabled));
+                btnClear.setAlpha(0.5f);
                 btnFileOutput.setEnabled(false);
-                btnFileOutput.setTextColor(getColor(R.color.text_default_disabled));
+                btnFileOutput.setAlpha(0.5f);
+                btnSendToDb.setEnabled(false);
+                btnSendToDb.setAlpha(0.5f);
                 // Tag reading starts
                 if (scannerConnectedOnCreate) {
                     try {
@@ -414,9 +433,11 @@ public class InventoryActivity extends BaseActivity implements RFIDDataDelegate{
                     }
                 }
                 btnClear.setEnabled(true);
-                btnClear.setTextColor(getColor(R.color.text_default));
+                btnClear.setAlpha(1.0f);
                 btnFileOutput.setEnabled(true);
-                btnFileOutput.setTextColor(getColor(R.color.text_default));
+                btnFileOutput.setAlpha(1.0f);
+                btnSendToDb.setEnabled(true);
+                btnSendToDb.setAlpha(1.0f);
                 break;
         }
 
@@ -528,6 +549,87 @@ public class InventoryActivity extends BaseActivity implements RFIDDataDelegate{
         intent.setType("*/*");
         intent.putExtra(Intent.EXTRA_TITLE, fileName);
         startActivityForResult(intent, 1);
+    }
+
+    /**
+     * Send all scanned tags (deduplicated) to QuestDB via HTTP GET /exec.
+     */
+    private void sendToDatabase() {
+        // Deduplicate tags
+        LinkedHashSet<String> uniqueSet = new LinkedHashSet<>();
+        for (String raw : listUII) {
+            uniqueSet.add(raw.replace(" ", ""));
+        }
+        final ArrayList<String> tagsToSend = new ArrayList<>(uniqueSet);
+
+        if (tagsToSend.isEmpty()) {
+            showMessage("No tags to send.");
+            return;
+        }
+
+        btnSendToDb.setEnabled(false);
+        btnSendToDb.setAlpha(0.5f);
+
+        executorService.execute(new Runnable() {
+            @Override
+            public void run() {
+                long nowMicros = System.currentTimeMillis() * 1000L;
+                String errorMsg = null;
+                int sent = 0;
+
+                // Send one INSERT per tag — QuestDB /exec only runs one statement per call
+                // All tags in a batch share the exact same timestamp
+                for (int idx = 0; idx < tagsToSend.size(); idx++) {
+                    String tagId = tagsToSend.get(idx);
+                    String sql = "INSERT INTO RF_read_tags VALUES('"
+                            + tagId + "', " + nowMicros + ")";
+                    try {
+                        String encoded = URLEncoder.encode(sql, "UTF-8");
+                        URL url = new URL("http://129.212.177.163:9000/exec?query=" + encoded);
+                        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                        conn.setRequestMethod("GET");
+                        conn.setConnectTimeout(10000);
+                        conn.setReadTimeout(10000);
+
+                        int code = conn.getResponseCode();
+                        if (code != 200) {
+                            BufferedReader br = new BufferedReader(
+                                    new InputStreamReader(conn.getErrorStream() != null
+                                            ? conn.getErrorStream() : conn.getInputStream()));
+                            StringBuilder resp = new StringBuilder();
+                            String line;
+                            while ((line = br.readLine()) != null) resp.append(line);
+                            br.close();
+                            errorMsg = "HTTP " + code + ": " + resp.toString();
+                            conn.disconnect();
+                            break;
+                        }
+                        conn.disconnect();
+                        sent++;
+                    } catch (Exception e) {
+                        errorMsg = e.getClass().getSimpleName() + ": " + e.getMessage();
+                        break;
+                    }
+                }
+
+                final String fErr = errorMsg;
+                final int fSent = sent;
+                final int fTotal = tagsToSend.size();
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        btnSendToDb.setEnabled(true);
+                        btnSendToDb.setAlpha(1.0f);
+                        if (fErr == null) {
+                            showMessage("Sent " + fTotal + " unique tag" + (fTotal != 1 ? "s" : "") + " to database");
+                        } else {
+                            showMessage("DB send failed (" + fSent + "/" + fTotal + "): " + fErr);
+                            Log.e("InventoryActivity", "DB send failed: " + fErr);
+                        }
+                    }
+                });
+            }
+        });
     }
 
     @Override

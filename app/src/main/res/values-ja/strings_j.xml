@@ -109,7 +109,7 @@
     <string name="set">Set</string>
     <string name="load">Load</string>
     <!-- Utility -->
-    <string name="navigate_up">&lt; TOP</string>
+    <string name="navigate_up">\u2190 Back</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="start">Start</string>

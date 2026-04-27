@@ -1,21 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#3F51B5</color>
-    <color name="colorPrimaryDark">#303F9F</color>
-    <color name="colorAccent">#FF4081</color>
-    <color name="app_background">#F2F7F8</color>
-    <color name="text_default">#313C44</color>
+    <color name="colorPrimary">#1565C0</color>
+    <color name="colorPrimaryDark">#003c8f</color>
+    <color name="colorAccent">#00BFA5</color>
+    <color name="app_background">#F5F5F5</color>
+    <color name="text_default">#212121</color>
     <color name="text_default_disabled">#40313C44</color>
-    <color name="text_default_enhanced">#6278FF</color>
-    <color name="divider_line">#313C44</color>
-    <color name="navigator">#2E4FFF</color>
-    <color name="action_button">#9FBFBE</color>
+    <color name="text_default_enhanced">#1565C0</color>
+    <color name="text_secondary">#78909C</color>
+    <color name="text_hint">#B0BEC5</color>
+    <color name="divider_line">#E0E0E0</color>
+    <color name="navigator">#1565C0</color>
+    <color name="action_button">#1565C0</color>
     <color name="shadow">#f0808080</color>
     <color name="input_frame">#313C44</color>
-    <color name="checkbox_mark">#9FBFBE</color>
+    <color name="checkbox_mark">#00BFA5</color>
     <color name="tag_deep">#B6D1D0</color>
     <color name="tag_pale">#D9E7E6</color>
     <color name="master_file_name">#FF8C00</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="header_background">#1565C0</color>
+
+    <!-- Status colors -->
+    <color name="status_ready">#546E7A</color>
+    <color name="status_scanned">#1565C0</color>
+    <color name="status_writing">#E65100</color>
+    <color name="status_success">#2E7D32</color>
+    <color name="status_warning">#F57F17</color>
+    <color name="status_error">#C62828</color>
+
+    <!-- Legacy colors kept for compatibility -->
     <color name="colorPrimary_tag">#6200EE</color>
     <color name="colorPrimaryDark_tag">#3700B3</color>
     <color name="colorAccent_tag">#03DAC5</color>

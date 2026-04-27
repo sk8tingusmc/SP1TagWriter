@@ -1,148 +1,178 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/app_background"
     tools:context=".InventoryActivity">
 
-    <RelativeLayout
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginBottom="8dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0">
+    <!-- Header Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@color/header_background"
+        android:paddingStart="4dp"
+        android:paddingEnd="16dp"
+        android:elevation="4dp">
 
         <Button
             android:id="@+id/button_navigate_up"
+            style="?attr/borderlessButtonStyle"
             android:layout_width="wrap_content"
-            android:layout_height="36dp"
-            android:background="@android:color/transparent"
-            android:gravity="center|start"
-            android:onClick="onClick"
+            android:layout_height="wrap_content"
             android:text="@string/navigate_up"
-            android:textColor="@color/navigator"
-            android:textSize="19sp"
-            android:textStyle="bold" />
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:onClick="onClick"
+            android:minWidth="0dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp" />
 
         <TextView
             android:id="@+id/text_title_inventory"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Read Tag"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center" />
+
+        <View
+            android:layout_width="72dp"
+            android:layout_height="1dp" />
+    </LinearLayout>
+
+    <!-- Total Tags Counter -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="12dp"
+        android:background="@drawable/card_background"
+        android:layout_margin="8dp"
+        android:elevation="2dp">
+
+        <TextView
+            android:id="@+id/text_total_tags_head"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/total_tags"
+            android:textColor="@color/text_default"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/text_total_tags_value"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/inventory"
-            android:textColor="@color/text_default"
-            android:textSize="26sp"
+            android:text="@string/number_0"
+            android:textColor="@color/colorPrimary"
+            android:textSize="32sp"
             android:textStyle="bold"
-            android:layout_below="@+id/button_navigate_up"/>
+            android:minWidth="80dp"
+            android:gravity="end" />
+    </LinearLayout>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/ConstraintLayout1"
+    <!-- Tag List -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/view_tag_recycler"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@android:color/white"
+        android:scrollbars="vertical"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
+        android:elevation="1dp" />
+
+    <!-- Action Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <Button
+            android:id="@+id/button_read_toggle"
+            style="@style/NoTextCapsButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:layout_below="@+id/text_title_inventory">
-
-            <TextView
-                android:id="@+id/text_total_tags_head"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/total_tags"
-                android:textColor="@color/text_default"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/text_total_tags_value"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/text_total_tags_value"
-                android:layout_width="140dp"
-                android:layout_height="wrap_content"
-                android:gravity="end"
-                android:text="@string/number_0"
-                android:textColor="@color/text_default"
-                android:textSize="32sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/view_tag_recycler"
-            android:layout_width="match_parent"
-            android:layout_height="435dp"
-            android:background="@android:color/white"
-            android:scrollbars="vertical"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:layout_below="@+id/ConstraintLayout1"
-            android:layout_above="@+id/LinearLayout1">
-
-        </androidx.recyclerview.widget.RecyclerView>
+            android:layout_height="48dp"
+            android:background="@drawable/menu_button_primary"
+            android:fontFamily="sans-serif-condensed"
+            android:onClick="onClick"
+            android:text="@string/start"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"
+            android:elevation="2dp"
+            android:stateListAnimator="@null" />
 
         <LinearLayout
-            android:id="@+id/LinearLayout1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
-            android:orientation="vertical">
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
 
-            <Button
-                android:id="@+id/button_read_toggle"
-                style="@style/NoTextCapsButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/action_button"
-                android:fontFamily="sans-serif-condensed"
-                android:onClick="onClick"
-                android:text="@string/start"
-                android:textColor="@color/text_default"
-                android:textSize="25sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toTopOf="@+id/button_clear_toggle"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
             <Button
                 android:id="@+id/button_clear_toggle"
                 style="@style/NoTextCapsButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/action_button"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="@drawable/menu_button_tertiary"
                 android:fontFamily="sans-serif-condensed"
                 android:onClick="onClick"
                 android:text="@string/clear"
-                android:textColor="@color/text_default"
-                android:textSize="25sp"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
                 android:textStyle="bold"
-                android:layout_marginTop="10dp"
-                app:layout_constraintBottom_toTopOf="@+id/button_file_output_toggle"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
+                android:layout_marginEnd="4dp"
+                android:elevation="2dp"
+                android:stateListAnimator="@null" />
+
             <Button
                 android:id="@+id/button_file_output_toggle"
                 style="@style/NoTextCapsButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/action_button"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="@drawable/menu_button_tertiary"
                 android:fontFamily="sans-serif-condensed"
                 android:onClick="onClick"
                 android:text="@string/file_output"
-                android:textColor="@color/text_default"
-                android:textSize="25sp"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
                 android:textStyle="bold"
-                android:layout_marginTop="10dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
+                android:layout_marginStart="4dp"
+                android:elevation="2dp"
+                android:stateListAnimator="@null" />
         </LinearLayout>
 
-    </RelativeLayout>
+        <Button
+            android:id="@+id/button_send_to_db"
+            style="@style/NoTextCapsButton"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:background="@drawable/menu_button_secondary"
+            android:fontFamily="sans-serif-condensed"
+            android:onClick="onClick"
+            android:text="Send to Database"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:elevation="2dp"
+            android:stateListAnimator="@null" />
+    </LinearLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

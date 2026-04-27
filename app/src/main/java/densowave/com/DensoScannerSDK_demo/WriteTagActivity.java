@@ -4,13 +4,10 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.text.InputFilter;
 import android.text.InputType;
-import android.text.method.ScrollingMovementMethod;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -24,320 +21,185 @@ import com.densowave.scannersdk.RFID.RFIDDataReceivedEvent;
 import com.densowave.scannersdk.RFID.RFIDException;
 import com.densowave.scannersdk.RFID.RFIDScanner;
 
-import java.util.ArrayList;
-
+/**
+ * Write Tag flow:
+ *   1. READING: inventory open — pull trigger to scan a tag
+ *   2. EDITING: inventory closed — edit the ID, then pull trigger to write
+ *      - If field was NOT edited, trigger re-opens inventory (re-read)
+ *      - If field WAS edited, trigger fires writeOneTag directly (RF from held trigger)
+ *   3. WRITING: write in progress
+ *      - On complete: re-opens inventory so next trigger pull verifies
+ */
 public class WriteTagActivity extends BaseActivity implements RFIDDataDelegate, ScannerKeyStatusListener {
 
     private static final String TAG = "WriteTagActivity";
 
-    private TextView textTargetEpc;
+    private enum State {
+        READING,   // Inventory open, reads go to display
+        EDITING,   // Inventory closed, user can edit. Trigger → write or re-read
+        WRITING    // Write in progress
+    }
+
+    private TextView textCurrentEpc;
+    private EditText editNewEpc;
     private TextView textStatus;
-    private TextView textDebugLog;
-    private LinearLayout layoutEpcChunks;
 
     private Handler handler = new Handler();
     private boolean scannerConnectedOnCreate = false;
-    private byte[] targetUII = null;
-    private ArrayList<EditText> chunkInputs = new ArrayList<>();
-    private StringBuilder debugLog = new StringBuilder();
+    private boolean disposeFlg = true;
 
-    private volatile boolean isWriteArmed = false;
+    private volatile State currentState = State.READING;
+    private String originalEpc = null;
+    private byte[] originalUII = null;
     private volatile boolean isWriting = false;
-    private byte[] pendingWriteData = null;
-
-    private volatile boolean captureNextRead = false;
-    private volatile boolean isVerifying = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_write_tag);
 
-        textTargetEpc = findViewById(R.id.text_target_epc);
+        textCurrentEpc = findViewById(R.id.text_current_epc);
+        editNewEpc = findViewById(R.id.edit_new_epc);
         textStatus = findViewById(R.id.text_status);
-        textDebugLog = findViewById(R.id.text_debug_log);
-        layoutEpcChunks = findViewById(R.id.layout_epc_chunks);
 
-        if (textDebugLog != null) {
-            textDebugLog.setMovementMethod(new ScrollingMovementMethod());
-        }
+        editNewEpc.setFilters(new InputFilter[]{new HexInputFilter()});
+        editNewEpc.setInputType(InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
 
         scannerConnectedOnCreate = super.isCommScanner();
 
         if (scannerConnectedOnCreate) {
             try {
                 super.getCommScanner().getRFIDScanner().setDataDelegate(this);
-                logDebug("setDataDelegate OK");
             } catch (Exception e) {
-                logDebug("setDataDelegate FAIL: " + e.getMessage());
+                Log.e(TAG, "setDataDelegate FAIL", e);
             }
 
-            // Register key status listener once — kept for entire lifecycle
             try {
                 super.getCommScanner().addKeyStatusListener(this);
-                logDebug("addKeyStatusListener OK");
             } catch (Exception e) {
-                logDebug("addKeyStatusListener FAIL: " + e.getMessage());
+                Log.e(TAG, "addKeyStatusListener FAIL", e);
             }
 
-            // NO openInventory() here — read will open/close as needed,
-            // write path must have NO inventory session active.
+            // Open inventory so first trigger pull reads a tag (same as Inventory screen)
+            try {
+                super.getCommScanner().getRFIDScanner().openInventory();
+            } catch (Exception e) {
+                Log.e(TAG, "openInventory FAIL", e);
+            }
         } else {
             super.showMessage(getString(R.string.E_MSG_NO_CONNECTION));
-            logDebug("No scanner connected");
         }
 
-        updateStatus("Ready");
+        currentState = State.READING;
+        updateStatus("Pull trigger to scan a tag", R.color.status_ready);
         super.startService();
     }
 
     @Override
     protected void onDestroy() {
-        if (scannerConnectedOnCreate) {
-            try { super.getCommScanner().removeKeyStatusListener(this); } catch (Exception e) { }
-            try { super.getCommScanner().getRFIDScanner().close(); } catch (Exception e) { }
-            try { super.getCommScanner().getRFIDScanner().setDataDelegate(null); } catch (Exception e) { }
+        if (scannerConnectedOnCreate && disposeFlg) {
             super.disconnectCommScanner();
         }
         super.onDestroy();
     }
 
     @Override
+    protected void onRestart() {
+        disposeFlg = true;
+        super.onRestart();
+    }
+
+    @Override
+    public void onUserLeaveHint() {
+        // Home button: stop reading, clean up, but don't disconnect
+        if (scannerConnectedOnCreate) {
+            try { super.getCommScanner().getRFIDScanner().close(); } catch (Exception e) { }
+            disposeFlg = false;
+        }
+    }
+
+    @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
-            if (scannerConnectedOnCreate) {
-                try { super.getCommScanner().removeKeyStatusListener(this); } catch (Exception e) { }
-                try { super.getCommScanner().getRFIDScanner().close(); } catch (Exception e) { }
-                try { super.getCommScanner().getRFIDScanner().setDataDelegate(null); } catch (Exception e) { }
-            }
-            finish();
+            navigateBack();
             return true;
         }
         return false;
     }
 
     public void onClick(View view) {
-        if (view.getId() == R.id.button_read_target) {
-            armRead();
-        } else if (view.getId() == R.id.button_write_epc) {
-            armWrite();
-        } else if (view.getId() == R.id.button_verify) {
-            armVerify();
-        } else if (view.getId() == R.id.button_add_chunk) {
-            addEmptyChunk();
-        } else if (view.getId() == R.id.button_remove_chunk) {
-            removeLastChunk();
-        } else if (view.getId() == R.id.button_clear_chunks) {
-            clearAllChunks();
+        if (view.getId() == R.id.button_back) {
+            navigateBack();
         }
     }
 
-    // ====== READ: uses openInventory/close (standard inventory flow) ======
-    private void armRead() {
-        if (!scannerConnectedOnCreate) { super.showMessage(getString(R.string.E_MSG_NO_CONNECTION)); return; }
-        if (isWriting) { Toast.makeText(this, "Write in progress", Toast.LENGTH_SHORT).show(); return; }
-        isWriteArmed = false;
-        isVerifying = false;
-        captureNextRead = true;
-        try {
-            super.getCommScanner().getRFIDScanner().openInventory();
-            logDebug("READ armed — openInventory OK");
-            updateStatus("Pull trigger to read...");
-        } catch (Exception e) {
-            captureNextRead = false;
-            logDebug("openInventory FAIL: " + e.getMessage());
-            updateStatus("Ready");
+    private void navigateBack() {
+        if (scannerConnectedOnCreate) {
+            // Close RFID session (NOT the scanner connection)
+            try { super.getCommScanner().getRFIDScanner().close(); } catch (Exception e) { }
+            super.getCommScanner().getRFIDScanner().setDataDelegate(null);
+            try { super.getCommScanner().removeKeyStatusListener(this); } catch (Exception e) { }
         }
+        disposeFlg = false;
+        finish();
     }
 
-    // ====== WRITE: NO openInventory, NO close, NO pressSoftwareTrigger ======
-    // Just arm — key listener detects trigger press → writeOneTag directly
-    private void armWrite() {
-        if (!scannerConnectedOnCreate) { super.showMessage(getString(R.string.E_MSG_NO_CONNECTION)); return; }
-        if (targetUII == null) { Toast.makeText(this, "Read a target tag first", Toast.LENGTH_SHORT).show(); return; }
-        if (isWriting) { Toast.makeText(this, "Write in progress", Toast.LENGTH_SHORT).show(); return; }
-        if (chunkInputs.isEmpty()) { Toast.makeText(this, "Add at least one chunk to write", Toast.LENGTH_SHORT).show(); return; }
-
-        StringBuilder newEpcStr = new StringBuilder();
-        for (EditText et : chunkInputs) {
-            String text = et.getText().toString().trim().toUpperCase();
-            if (text.length() != 4 || !text.matches("[0-9A-F]{4}")) {
-                Toast.makeText(this, "Each chunk must be exactly 4 hex chars (0-9, A-F)", Toast.LENGTH_SHORT).show();
-                et.requestFocus();
-                return;
-            }
-            newEpcStr.append(text);
-        }
-
-        pendingWriteData = hexStringToByteArray(newEpcStr.toString());
-        captureNextRead = false;
-        isVerifying = false;
-        isWriteArmed = true;
-
-        logDebug("WRITE armed — target=" + bytesToHex(targetUII) + " new=" + bytesToHex(pendingWriteData)
-                + " (" + chunkInputs.size() + " words)");
-        updateStatus("Double-pull trigger near tag to write...");
-        Toast.makeText(this, "Double-pull trigger near the tag to write", Toast.LENGTH_LONG).show();
-    }
-
-    // ====== VERIFY: uses openInventory/close ======
-    private void armVerify() {
-        if (!scannerConnectedOnCreate) { super.showMessage(getString(R.string.E_MSG_NO_CONNECTION)); return; }
-        if (isWriting) { Toast.makeText(this, "Write in progress", Toast.LENGTH_SHORT).show(); return; }
-        isWriteArmed = false;
-        captureNextRead = false;
-        isVerifying = true;
-        try {
-            super.getCommScanner().getRFIDScanner().openInventory();
-            logDebug("VERIFY armed — openInventory OK");
-            updateStatus("Pull trigger to verify...");
-        } catch (Exception e) {
-            isVerifying = false;
-            logDebug("openInventory FAIL: " + e.getMessage());
-            updateStatus("Ready");
-        }
-    }
-
-    // ====== ScannerKeyStatusListener — WRITE on trigger press ======
-    // Mirrors NavigationTag 100%: on physical trigger PRESS, call writeOneTag.
-    // NO openInventory, NO close, NO pressSoftwareTrigger anywhere near this.
-    // The physical trigger energizes the RF field. Hold it the entire time.
+    // ========================================================================
+    // ScannerKeyStatusListener — trigger in EDITING state
+    //
+    // Inventory is CLOSED in EDITING state, so trigger press comes here
+    // (not to onRFIDDataReceived). If the user edited the field, we write
+    // immediately while the trigger is held (RF field active). If not edited,
+    // we re-open inventory so the trigger reads another tag.
+    // ========================================================================
 
     @Override
     public void onScannerKeyStatusChanged(CommScanner scanner, CommKeyStatusChangedEvent keyEvent) {
-        String kn = "?", ks = "?";
-        try { kn = String.valueOf(keyEvent.getKeyName()); } catch (Exception e) { }
-        try { ks = String.valueOf(keyEvent.getKeyStatus()); } catch (Exception e) { }
-        final String logMsg = "Key: " + kn + "=" + ks + " armed=" + isWriteArmed;
-        Log.d(TAG, logMsg);
-        handler.post(new Runnable() { @Override public void run() { logDebug(logMsg); } });
-
-        if (!isWriteArmed || isWriting) return;
         if (keyEvent.getKeyName() != CommConst.ScannerKeyName.TRIGGER) return;
         if (keyEvent.getKeyStatus() != CommConst.ScannerKeyStatus.PRESS) return;
+        if (currentState != State.EDITING || isWriting) return;
 
-        // Trigger pressed while write armed — fire write
-        isWriteArmed = false;
-        isWriting = true;
-
-        handler.post(new Runnable() { @Override public void run() {
-            updateStatus("Writing... pull trigger again if needed");
-            logDebug("Trigger PRESS — performing write");
-        }});
-
-        final RFIDScanner rfidScanner;
-        try {
-            rfidScanner = scanner.getRFIDScanner();
-        } catch (Exception e) {
-            isWriting = false;
-            handler.post(new Runnable() { @Override public void run() {
-                logDebug("getRFIDScanner FAIL: " + e.getMessage());
-                updateStatus("Error");
-            }});
-            return;
-        }
-
-        final byte[] newEPC = pendingWriteData;
-        final byte[] currentUII = targetUII;
-
-        new Thread(new Runnable() {
+        // Post to UI thread to safely read EditText value
+        handler.post(new Runnable() {
             @Override
             public void run() {
-                // CORRECT PARAMETER MAPPING (from UR-series docs + smali):
-                // Command format: RFUWU,<bank>,<startPos>,<password>,<data>,<UII>
-                //   p1 = bank
-                //   p2 = start position (BYTE address: CRC=0, PC=2, EPC=4)
-                //   p3 = data length in bytes (controls how many bytes of p5 to write)
-                //   p4 = access password (4 bytes, ALL encoded in command)
-                //   p5 = data buffer (first p3 bytes encoded in command)
-                //   p6 = UII selector (ALL encoded; presence selects RFUWU vs RFUW)
-                //
-                // UR-series docs: RFUWU,bank,startPos,password,data,UII
-                // Command: RFUWU,01,0004,00000000,<newEPC_hex>,<currentUII_hex>
+                if (currentState != State.EDITING || isWriting) return;
 
-                final byte[] accessPwd = new byte[]{0x00, 0x00, 0x00, 0x00};
-                final short dataLen = (short) newEPC.length;
-                final short startPos = (short) 4;  // byte address: CRC=0, PC=2, EPC=4
+                String newText = editNewEpc.getText().toString().trim().toUpperCase();
+                boolean edited = !newText.equals(originalEpc);
 
-                final String callDesc = "writeOneTag(UII, startPos=" + startPos
-                        + ", dataLen=" + dataLen
-                        + ", pwd=00000000"
-                        + ", data[" + newEPC.length + "]=" + bytesToHex(newEPC)
-                        + ", uii[" + currentUII.length + "]=" + bytesToHex(currentUII)
-                        + ", timeout=8000)";
-                Log.d(TAG, "CALL: " + callDesc);
-                handler.post(new Runnable() { @Override public void run() { logDebug("CALL: " + callDesc); }});
-
-                String errorDetail = null;
-                try {
-                    rfidScanner.writeOneTag(
-                            RFIDScannerSettings.RFIDBank.UII,   // p1: bank 1
-                            startPos,                            // p2: 0004 (byte offset to EPC)
-                            dataLen,                             // p3: data length in bytes (12)
-                            accessPwd,                           // p4: access password (00000000)
-                            newEPC,                              // p5: EPC bytes to write
-                            currentUII,                          // p6: target tag UII
-                            8000L                                // p7: timeout
-                    );
-                } catch (RFIDException e) {
-                    Log.e(TAG, "writeOneTag RFIDException", e);
-                    String ec = "null";
-                    try { if (e.getErrorCode() != null) ec = e.getErrorCode().toString(); } catch (Exception x) { }
-                    // SCANNER_WRITE_LOCK_KILL_TIMEOUT means the write command was sent
-                    // but confirmation timed out — the write likely succeeded
-                    if (ec.contains("WRITE_LOCK_KILL_TIMEOUT") || ec.contains("TIMEOUT")) {
-                        errorDetail = "TIMEOUT_BUT_LIKELY_WRITTEN";
-                    } else {
-                        errorDetail = "RFIDException[code=" + ec + "] " + e.getMessage();
-                        if (e.getCause() != null) {
-                            errorDetail += " cause=" + e.getCause().getClass().getSimpleName() + ":" + e.getCause().getMessage();
-                        }
+                if (edited) {
+                    // Validate before writing
+                    String error = validateHexInput(newText);
+                    if (error != null) {
+                        updateStatus(error, R.color.status_error);
+                        Toast.makeText(WriteTagActivity.this, error, Toast.LENGTH_LONG).show();
+                        return;
                     }
-                } catch (Exception e) {
-                    Log.e(TAG, "writeOneTag Exception", e);
-                    String msg = e.getMessage() != null ? e.getMessage() : "";
-                    if (msg.toLowerCase().contains("timeout")) {
-                        errorDetail = "TIMEOUT_BUT_LIKELY_WRITTEN";
-                    } else {
-                        errorDetail = e.getClass().getName() + ": " + msg;
+                    // Write — trigger is still held, RF field is active
+                    performWrite(newText);
+                } else {
+                    // Not edited — re-open inventory so this trigger pull reads a tag
+                    try {
+                        getCommScanner().getRFIDScanner().openInventory();
+                        currentState = State.READING;
+                        updateStatus("Pull trigger to scan a tag", R.color.status_ready);
+                    } catch (Exception e) {
+                        Log.e(TAG, "openInventory FAIL", e);
+                        updateStatus("Scanner error. Go back and retry.", R.color.status_error);
                     }
                 }
-
-                final String fErr = errorDetail;
-                final byte[] writtenEPC = newEPC;
-                handler.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        if (fErr == null) {
-                            // Clean success
-                            targetUII = writtenEPC;
-                            textTargetEpc.setText(bytesToHex(writtenEPC));
-                            buildEpcInputs(writtenEPC);
-                            updateStatus("WRITE SUCCESS!");
-                            logDebug("WRITE SUCCESS!");
-                            Toast.makeText(WriteTagActivity.this, "EPC WRITE SUCCESS!", Toast.LENGTH_LONG).show();
-                        } else if ("TIMEOUT_BUT_LIKELY_WRITTEN".equals(fErr)) {
-                            // Timeout but write likely went through — update UI, prompt verify
-                            targetUII = writtenEPC;
-                            textTargetEpc.setText(bytesToHex(writtenEPC));
-                            buildEpcInputs(writtenEPC);
-                            updateStatus("Write sent (timeout on confirm) — use Verify!");
-                            logDebug("WRITE TIMEOUT — likely written, verify to confirm");
-                            Toast.makeText(WriteTagActivity.this, "Write sent! Use Verify to confirm.", Toast.LENGTH_LONG).show();
-                        } else {
-                            updateStatus("FAIL: " + fErr);
-                            logDebug("WRITE FAIL: " + fErr);
-                            Toast.makeText(WriteTagActivity.this, fErr, Toast.LENGTH_LONG).show();
-                        }
-                        pendingWriteData = null;
-                        isWriting = false;
-                    }
-                });
             }
-        }).start();
+        });
     }
 
-    // ====== RFIDDataDelegate — inventory reads for read/verify only ======
+    // ========================================================================
+    // RFIDDataDelegate — tag reads (inventory must be open)
+    //
+    // Mirrors the reliable read path from InventoryActivity. Inventory is
+    // open in READING state; trigger pull reads tag; we display it and
+    // close inventory to transition to EDITING.
+    // ========================================================================
 
     @Override
     public void onRFIDDataReceived(CommScanner scanner, final RFIDDataReceivedEvent event) {
@@ -345,99 +207,163 @@ public class WriteTagActivity extends BaseActivity implements RFIDDataDelegate, 
             @Override
             public void run() {
                 if (event.getRFIDData() == null || event.getRFIDData().size() == 0) return;
+                if (currentState != State.READING) return;
 
                 byte[] uii = event.getRFIDData().get(0).getUII();
-                String epcStr = bytesToHex(uii);
+                String scannedEpc = bytesToHex(uii);
 
-                if (captureNextRead) {
-                    captureNextRead = false;
-                    // Close inventory after read — clean state for write path
-                    try { scanner.getRFIDScanner().close(); } catch (Exception e) { }
-                    targetUII = uii;
-                    textTargetEpc.setText(epcStr);
-                    buildEpcInputs(uii);
-                    updateStatus("Tag read: " + epcStr);
-                    logDebug("READ: " + epcStr + " (" + uii.length + " bytes)");
-                    Toast.makeText(WriteTagActivity.this, "Read: " + epcStr, Toast.LENGTH_SHORT).show();
-                } else if (isVerifying) {
-                    isVerifying = false;
-                    try { scanner.getRFIDScanner().close(); } catch (Exception e) { }
-                    String expected = (targetUII != null) ? bytesToHex(targetUII) : "null";
-                    boolean match = epcStr.equalsIgnoreCase(expected);
-                    updateStatus(match ? "Verified OK!" : "MISMATCH! " + epcStr);
-                    logDebug(match ? "VERIFY OK: " + epcStr : "MISMATCH: expected=" + expected + " got=" + epcStr);
-                    Toast.makeText(WriteTagActivity.this, match ? "Match!" : "MISMATCH!", Toast.LENGTH_LONG).show();
-                }
+                // Close inventory — clean state for potential write on next trigger
+                try { getCommScanner().getRFIDScanner().close(); } catch (Exception e) { }
+
+                originalEpc = scannedEpc;
+                originalUII = uii;
+                textCurrentEpc.setText(scannedEpc);
+                editNewEpc.setText(scannedEpc);
+                editNewEpc.setEnabled(true);
+                editNewEpc.setSelection(scannedEpc.length());
+                currentState = State.EDITING;
+                updateStatus("Tag: " + scannedEpc + "\nEdit the ID below, then pull trigger to write.",
+                        R.color.status_scanned);
             }
         });
     }
 
-    // ====== Helpers ======
+    // ========================================================================
+    // Write
+    // ========================================================================
 
-    private void updateStatus(String s) { if (textStatus != null) textStatus.setText(s); }
+    private void performWrite(final String newEpcStr) {
+        currentState = State.WRITING;
+        isWriting = true;
+        updateStatus("Writing... hold trigger near tag", R.color.status_writing);
 
-    private void logDebug(String msg) {
-        Log.d(TAG, msg);
-        debugLog.append(msg).append("\n");
-        if (textDebugLog != null) {
-            textDebugLog.setText(debugLog.toString());
-            int sa = textDebugLog.getLayout() != null
-                    ? textDebugLog.getLayout().getLineTop(textDebugLog.getLineCount()) - textDebugLog.getHeight() : 0;
-            if (sa > 0) textDebugLog.scrollTo(0, sa);
+        final byte[] newEPC = hexStringToByteArray(newEpcStr);
+        final byte[] currentUII = originalUII;
+
+        // If EPC length changed, we must also update the PC word so the tag
+        // reports the correct EPC length on future reads.
+        final boolean lengthChanged = (newEPC.length != currentUII.length);
+        final byte[] writeData;
+        final short startPos;
+
+        if (lengthChanged) {
+            // Write PC word (2 bytes) + new EPC, starting at byte offset 2 (after CRC)
+            int newEpcWords = newEPC.length / 2;
+            int pcValue = (newEpcWords & 0x1F) << 11;
+            writeData = new byte[2 + newEPC.length];
+            writeData[0] = (byte) ((pcValue >> 8) & 0xFF);
+            writeData[1] = (byte) (pcValue & 0xFF);
+            System.arraycopy(newEPC, 0, writeData, 2, newEPC.length);
+            startPos = 2;
+        } else {
+            // Same length — just write EPC at byte offset 4 (after CRC + PC)
+            writeData = newEPC;
+            startPos = 4;
+        }
+
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final byte[] accessPwd = new byte[]{0x00, 0x00, 0x00, 0x00};
+                final short dataLen = (short) writeData.length;
+                boolean success = false;
+                String errorMsg = null;
+
+                try {
+                    RFIDScanner rfidScanner = getCommScanner().getRFIDScanner();
+                    rfidScanner.writeOneTag(
+                            RFIDScannerSettings.RFIDBank.UII,
+                            startPos,
+                            dataLen,
+                            accessPwd,
+                            writeData,
+                            currentUII,
+                            8000L
+                    );
+                    success = true;
+                } catch (RFIDException e) {
+                    Log.e(TAG, "writeOneTag RFIDException", e);
+                    String ec = "unknown";
+                    try {
+                        if (e.getErrorCode() != null) ec = e.getErrorCode().toString();
+                    } catch (Exception x) { }
+                    errorMsg = "Write failed (" + ec + ")";
+                } catch (Exception e) {
+                    Log.e(TAG, "writeOneTag Exception", e);
+                    errorMsg = "Write failed: " +
+                            (e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
+                }
+
+                final boolean fSuccess = success;
+                final String fError = errorMsg;
+
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        isWriting = false;
+
+                        if (fSuccess) {
+                            originalEpc = newEpcStr;
+                            originalUII = newEPC;
+                            textCurrentEpc.setText(newEpcStr);
+                            editNewEpc.setText(newEpcStr);
+                            editNewEpc.setSelection(newEpcStr.length());
+                            updateStatus("Tag written successfully!\nPull trigger to verify.",
+                                    R.color.status_success);
+                            Toast.makeText(WriteTagActivity.this,
+                                    "Tag written successfully!", Toast.LENGTH_LONG).show();
+                        } else {
+                            updateStatus(fError + "\nPull trigger to retry or re-read.",
+                                    R.color.status_error);
+                            Toast.makeText(WriteTagActivity.this, fError, Toast.LENGTH_LONG).show();
+                        }
+
+                        // Re-open inventory for verify read (or retry)
+                        try {
+                            getCommScanner().getRFIDScanner().openInventory();
+                            currentState = State.READING;
+                        } catch (Exception e) {
+                            Log.e(TAG, "Reopen inventory failed", e);
+                            currentState = State.EDITING;
+                        }
+                    }
+                });
+            }
+        }).start();
+    }
+
+    // ========================================================================
+    // Validation
+    // ========================================================================
+
+    private String validateHexInput(String input) {
+        if (input.isEmpty()) {
+            return "Tag ID cannot be empty";
+        }
+        if (!input.matches("[0-9A-F]+")) {
+            return "Only hex characters allowed (0-9, A-F)";
+        }
+        if (input.length() % 4 != 0) {
+            return "Tag ID must be in groups of 4 characters\n(e.g. C101 or C101A2B3)";
+        }
+        return null;
+    }
+
+    // ========================================================================
+    // UI helpers
+    // ========================================================================
+
+    private void updateStatus(String message, int colorResId) {
+        if (textStatus != null) {
+            textStatus.setText(message);
+            textStatus.setBackgroundColor(getColor(colorResId));
         }
     }
 
-    private void buildEpcInputs(byte[] uii) {
-        layoutEpcChunks.removeAllViews();
-        chunkInputs.clear();
-        String epcStr = bytesToHex(uii);
-        for (int i = 0; i < epcStr.length(); i += 4) {
-            int end = Math.min(i + 4, epcStr.length());
-            addChunkView(epcStr.substring(i, end));
-        }
-        updateChunkCount();
-    }
+    // ========================================================================
+    // Hex helpers
+    // ========================================================================
 
-    private void addChunkView(String initialText) {
-        EditText et = new EditText(this);
-        et.setText(initialText);
-        et.setHint("0000");
-        et.setFilters(new InputFilter[]{new InputFilter.LengthFilter(4), new HexInputFilter()});
-        et.setInputType(InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        et.setTextSize(16);
-        layoutEpcChunks.addView(et);
-        chunkInputs.add(et);
-    }
-
-    private void addEmptyChunk() {
-        addChunkView("0000");
-        updateChunkCount();
-        chunkInputs.get(chunkInputs.size() - 1).requestFocus();
-        chunkInputs.get(chunkInputs.size() - 1).selectAll();
-    }
-
-    private void removeLastChunk() {
-        if (chunkInputs.isEmpty()) return;
-        EditText last = chunkInputs.remove(chunkInputs.size() - 1);
-        layoutEpcChunks.removeView(last);
-        updateChunkCount();
-    }
-
-    private void clearAllChunks() {
-        layoutEpcChunks.removeAllViews();
-        chunkInputs.clear();
-        addEmptyChunk();
-    }
-
-    private void updateChunkCount() {
-        TextView tv = findViewById(R.id.text_chunk_count);
-        if (tv != null) {
-            int words = chunkInputs.size();
-            tv.setText(words + " word" + (words != 1 ? "s" : "") + " (" + (words * 2) + " bytes)");
-        }
-    }
-
-    // Input filter that only allows hex characters
     private static class HexInputFilter implements InputFilter {
         @Override
         public CharSequence filter(CharSequence source, int start, int end,
@@ -466,7 +392,8 @@ public class WriteTagActivity extends BaseActivity implements RFIDDataDelegate, 
         int len = s.length();
         byte[] data = new byte[len / 2];
         for (int i = 0; i < len; i += 2)
-            data[i / 2] = (byte) ((Character.digit(s.charAt(i), 16) << 4) + Character.digit(s.charAt(i + 1), 16));
+            data[i / 2] = (byte) ((Character.digit(s.charAt(i), 16) << 4)
+                    + Character.digit(s.charAt(i + 1), 16));
         return data;
     }
 }
